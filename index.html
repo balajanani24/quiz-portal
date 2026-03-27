@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Download File</title>
+</head>
+<body>
+
+<h2>Download Project Files</h2><br><br>
+
+<a href="online_quiz_portal.zip" download>
+    Download File
+</a>
+
+<p>CREATE TABLE users(    user_id INT AUTO_INCREMENT PRIMARY KEY,    name VARCHAR(100),    email VARCHAR(100) UNIQUE,    phone VARCHAR(20),    password VARCHAR(50),    streak INT DEFAULT 0,    last_quiz_date DATE);</p> <br><br>
+<p>CREATE TABLE queries(    query_id INT AUTO_INCREMENT PRIMARY KEY,    user_id INT,    question TEXT,    reply TEXT);</p> <br><br>
+<p>CREATE TABLE result(    result_id INT AUTO_INCREMENT PRIMARY KEY,    user_id INT,    quiz_id INT,    score INT,    remarks VARCHAR(50),    attended_date DATE);</p> <br><br>
+<p>CREATE TABLE admin(    admin_id INT AUTO_INCREMENT PRIMARY KEY,    username VARCHAR(50),    password VARCHAR(50));
+Query OK, 0 rows affected (1.584 sec)</p> <br>
+<p> INSERT INTO admin(username,password)VALUES('admin','admin123');</p> <br>
+ <p>CREATE TABLE subject(    subject_id INT AUTO_INCREMENT PRIMARY KEY,    subject_name VARCHAR(100));</p> <br>
+ <p>CREATE TABLE quiz(    quiz_id INT AUTO_INCREMENT PRIMARY KEY,    subject_id INT,    difficulty VARCHAR(20),    FOREIGN KEY(subject_id) REFERENCES subject(subject_id));</p> <br>
+ <p>CREATE TABLE question(    question_id INT AUTO_INCREMENT PRIMARY KEY,    quiz_id INT,    question TEXT,    option1 TEXT,    option2 TEXT,    option3 TEXT,    option4 TEXT,    correct_answer VARCHAR(10),    FOREIGN KEY(quiz_id) REFERENCES quiz(quiz_id));</p> <br>
+ <p>CREATE TABLE login_logs(    log_id INT AUTO_INCREMENT PRIMARY KEY,    user_id INT,    login_time DATETIME DEFAULT CURRENT_TIMESTAMP);</p>
+
+</body>
+</html>
